@@ -1,0 +1,114 @@
+:root {
+  --teal: #1F6F63;
+  --teal-dark: #16504A;
+  --gold: #C89B3C;
+  --ink: #1A2421;
+}
+
+body {
+  font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+}
+
+/* Navbar */
+#mainNav {
+  background-color: var(--teal-dark);
+  transition: padding 0.2s ease;
+}
+
+#mainNav .navbar-brand,
+#mainNav .nav-link {
+  color: #fff;
+}
+
+#mainNav .nav-link:hover,
+#mainNav .nav-link.active {
+  color: var(--gold);
+}
+
+/* Masthead / hero */
+.masthead {
+  padding-top: 10rem;
+  padding-bottom: 6rem;
+  background-color: var(--teal);
+  background-image: linear-gradient(180deg, var(--teal) 0%, var(--teal-dark) 100%);
+}
+
+.masthead .eyebrow {
+  font-family: 'Courier New', monospace;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: 13px;
+  opacity: 0.8;
+  margin-bottom: 12px;
+}
+
+.masthead h1 {
+  font-size: 3rem;
+  font-weight: 700;
+}
+
+.masthead .lead {
+  max-width: 480px;
+  margin: 0 auto;
+  opacity: 0.9;
+}
+
+/* Each link section */
+.link-section {
+  padding: 6rem 0;
+  scroll-margin-top: 70px; /* keeps the fixed navbar from covering the heading when jumped to */
+}
+
+.link-section h2 {
+  font-weight: 700;
+  color: var(--ink);
+  margin-top: 0.5rem;
+}
+
+.section-desc {
+  color: #4C5A56;
+  font-size: 1.1rem;
+  margin-bottom: 1.75rem;
+}
+
+.badge-num {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  background: var(--teal);
+  color: #fff;
+  font-size: 20px;
+  font-weight: 700;
+}
+
+.btn-primary {
+  background-color: var(--teal);
+  border-color: var(--teal);
+  padding: 0.75rem 2rem;
+  font-weight: 600;
+}
+
+.btn-primary:hover,
+.btn-primary:focus {
+  background-color: var(--teal-dark);
+  border-color: var(--teal-dark);
+}
+
+footer {
+  background-color: #EDF1F0;
+  color: #4C5A56;
+}
+
+/* Smooth scrolling when nav links are clicked */
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
