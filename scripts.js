@@ -1,28 +1,51 @@
 /* ============================================================
    Nothing here needs editing for day-to-day use.
-   This just makes the mobile menu close after a tap, and
-   highlights which section you're currently looking at.
+   Handles: mobile menu toggle, navbar background on scroll,
+   and a gentle fade-in as each section comes into view.
    ============================================================ */
 
 window.addEventListener("DOMContentLoaded", () => {
-  // Close the mobile navbar menu automatically after clicking a link
-  const navbarToggler = document.querySelector("#mainNav .navbar-toggler");
-  const responsiveNavItems = document.querySelectorAll(
-    "#navbarResponsive .nav-link"
-  );
+  const nav = document.getElementById("mainNav");
+  const navToggle = document.getElementById("navToggle");
+  const navLinks = document.getElementById("navLinks");
 
-  responsiveNavItems.forEach((navItem) => {
-    navItem.addEventListener("click", () => {
-      const isCollapsed = navbarToggler.getAttribute("aria-expanded") === "true";
-      if (isCollapsed) {
-        navbarToggler.click();
-      }
+  // Mobile menu open/close
+  navToggle.addEventListener("click", () => {
+    const isOpen = navLinks.classList.toggle("open");
+    navToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  });
+
+  // Close mobile menu after tapping a link
+  navLinks.querySelectorAll("a").forEach((link) => {
+    link.addEventListener("click", () => {
+      navLinks.classList.remove("open");
+      navToggle.setAttribute("aria-expanded", "false");
     });
   });
 
-  // Highlight the nav link for whichever section is currently on screen
-  new bootstrap.ScrollSpy(document.body, {
-    target: "#navbarResponsive",
-    rootMargin: "0px 0px -40%",
-  });
+  // Solid navbar background once the page is scrolled
+  const onScroll = () => {
+    nav.classList.toggle("scrolled", window.scrollY > 40);
+  };
+  window.addEventListener("scroll", onScroll);
+  onScroll();
+
+  // Fade sections in as they enter the viewport
+  const revealEls = document.querySelectorAll(".reveal");
+  if ("IntersectionObserver" in window) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add("in-view");
+            observer.unobserve(entry.target);
+          }
+        });
+      },
+      { threshold: 0.15 }
+    );
+    revealEls.forEach((el) => observer.observe(el));
+  } else {
+    revealEls.forEach((el) => el.classList.add("in-view"));
+  }
 });
